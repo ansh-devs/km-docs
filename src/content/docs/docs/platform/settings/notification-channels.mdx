@@ -429,6 +429,22 @@ The Jira integration is one-way. Status changes in KloudMate are reflected in Ji
 | Issue name | Ticket description |
 | Issue comments | Ticket comments |
 
+#### Set Jira fields
+
+KloudMate fills the issue type, project, summary, and description on its own. **Set Jira fields** is for the rest: a field your project requires, a priority, labels, a custom field.
+
+On the channel form, open **Set Jira fields** and add a row per field. Pick the field, then give it a value. The value is text or a Liquid placeholder over the event, such as `{{ group.labels.service }}`.
+
+Useful placeholders for an alert group are `group.labels.<label>`, `group.severity`, `group.title`, `group.url`, `workspace.name`, and `totals.<state>`. [Notification payloads](#notification-payloads) lists the fields of every event.
+
+The list is the Jira create screen for the project and issue type you picked, so it holds your custom fields under their own names. **(required)** marks what that screen asks for. Jira fills some of those itself, Reporter among them, so they are not yours to map. The list leaves out issue type and project, since KloudMate sets them. Mapping **Summary** replaces the title KloudMate writes.
+
+A placeholder that has no value for an event, such as `group.labels.team` on an issue, leaves the field out of the ticket rather than setting it blank. Jira refuses a blank for a field with a fixed set of values.
+
+Where Jira takes one format only, the box says which: a date as `2026-01-31`, a date and time as `2026-01-31T09:00:00+0000`, a user as an account id rather than a name or an email, a team as a team id. For a field that takes several values, press Enter after each one.
+
+A field map belongs to one create screen, so changing the site, project, or issue type clears the rows. The form warns first, with the number of rows it will clear. A placeholder left open, such as `{{ group.title`, fails the save and names the field.
+
 ### ServiceNow
 
 A ServiceNow channel opens an incident for an alert group, an issue, or a failed synthetic check, adds work notes as it changes, and resolves the incident when it recovers. It uses a [ServiceNow connection](../connections/servicenow/) to an integration user on your instance.
