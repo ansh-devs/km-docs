@@ -433,17 +433,21 @@ The Jira integration is one-way. Status changes in KloudMate are reflected in Ji
 
 KloudMate fills the issue type, project, summary, and description on its own. **Set Jira fields** is for the rest: a field your project requires, a priority, labels, a custom field.
 
-On the channel form, open **Set Jira fields** and add a row per field. Pick the field, then give it a value. The value is text or a Liquid placeholder over the event, such as `{{ group.labels.service }}`.
+On the channel form, open **Set Jira fields** and add a row per field. Pick the field, then give it a value. The value is text or a Liquid placeholder over the event, such as `{{ group.commonLabels.service }}`.
 
-Useful placeholders for an alert group are `group.labels.<label>`, `group.severity`, `group.title`, `group.url`, `workspace.name`, and `totals.<state>`. [Notification payloads](#notification-payloads) lists the fields of every event.
+Useful placeholders for an alert group are `group.commonLabels.<label>`, `group.severity`, `group.title`, `group.url`, `workspace.name`, and `totals.<state>`. [Notification payloads](#notification-payloads) lists the fields of every event.
+
+`commonLabels` holds the labels every alert in the group carries. `group.labels` is a different thing: the keys the routing rule groups on, which the notification already shows on its own. So read a service or an environment from `commonLabels`.
 
 The list is the Jira create screen for the project and issue type you picked, so it holds your custom fields under their own names. **(required)** marks what that screen asks for. Jira fills some of those itself, Reporter among them, so they are not yours to map. The list leaves out issue type and project, since KloudMate sets them. Mapping **Summary** replaces the title KloudMate writes.
 
-A placeholder that has no value for an event, such as `group.labels.team` on an issue, leaves the field out of the ticket rather than setting it blank. Jira refuses a blank for a field with a fixed set of values.
+A placeholder with no value for an event leaves the field out of the ticket rather than setting it blank: a label the alerts disagree on is not in `commonLabels`, and `group.*` is not there at all on an issue. Jira refuses a blank for a field with a fixed set of values.
 
 Where Jira takes one format only, the box says which: a date as `2026-01-31`, a date and time as `2026-01-31T09:00:00+0000`, a user as an account id rather than a name or an email, a team as a team id. For a field that takes several values, press Enter after each one.
 
 A field map belongs to one create screen, so changing the site, project, or issue type clears the rows. The form warns first, with the number of rows it will clear. A placeholder left open, such as `{{ group.title`, fails the save and names the field.
+
+Two of Jira's own limits are applied for you: a summary over 255 characters is cut to fit, and a space in a label becomes `_`, since Jira refuses a label that holds one. Any other value Jira refuses is reported on the channel with Jira's reason, which names the field.
 
 ### ServiceNow
 
