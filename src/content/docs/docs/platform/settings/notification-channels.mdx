@@ -413,11 +413,14 @@ The Jira integration is one-way. Status changes in KloudMate are reflected in Ji
 
 | KloudMate | Jira |
 | --- | --- |
-| Alert name | Ticket title |
-| KloudMate account name | Ticket title |
-| Alert description | Ticket description |
-| Alert value | Ticket description |
-| Regression alerts | Ticket comment |
+| Workspace name, then the alert group's title | Ticket title |
+| Severity, how many instances are firing across how many rules, what the group is grouped by, when it opened, and a link back | Ticket description |
+| Each alert rule's name with its firing and resolved counts | Ticket description |
+| The labels the rule's alerts share, then each instance with its own labels and value | Ticket description |
+| The rule's summary and runbook annotations, and its dashboard link | Ticket description |
+| Alerts that join the group, the resolution, and an AI investigation | Ticket comment |
+
+The rule's **description** is not in the ticket. Put what a responder needs in the rule's **summary** annotation, which is.
 
 **Issues details in Jira**
 
