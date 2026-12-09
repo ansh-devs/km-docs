@@ -131,7 +131,7 @@ Updates in ServiceNow don't come back to KloudMate. Resolving or closing the inc
 
 ### Set other incident fields
 
-To fill in fields the form doesn't show, open **Set incident fields** and add a row per field. Pick the field, or type its column name, such as `u_environment` or `cmdb_ci`. The value is text or a Liquid placeholder over the event, for example:
+To fill in fields the form doesn't show, open **Set incident fields** and add a row per field. Pick the field, or type its column name, such as `u_environment` or `cmdb_ci`. A column name can differ from the label ServiceNow shows: **Resolution notes** is `close_notes`. ServiceNow ignores a column the incident table doesn't have, without an error. The value is text or a Liquid placeholder over the event, for example:
 
 ```liquid
 {{ group.commonLabels.service }}
